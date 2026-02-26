@@ -1,59 +1,64 @@
 <div class="container">
-    <h2>Avatar</h2>
+    <div class="nombre-avatar" [style.color]="colorFondo()">
+        <h2>
+            {{ nombre() }}
+        </h2>
+    </div>
     <div class="canvas-avatar">
         <div class="cuerpo" [style.background-color]="colorFondo()" [style.width.px]="tamano()"
-            [style.height.px]="tamano()">
+            [style.height.px]="tamano()" [class.girando]="rpm() > 0" [style.animation-duration]="duracionAnimacion">
+
+            <div class="ojos">
+                <div class="ojo"></div>
+                <div class="ojo"></div>
+                @if (tieneLentes()){
+                <div class="lentes"></div>
+                }
+            </div>
+            <div class="boca">
+                @switch (tipoExpresion()){
+                @case (1) {<div class="feliz"></div>}
+                @case (2) {<div class="sorprendido"></div>}
+                @case (3) {<div class="serio"></div>}
+                }
+            </div>
+
+
         </div>
 
-        <div class="ojos">
-            <div class="ojo"></div>
-            <div class="ojo"></div>
-            @if (tieneLentes()){
-            <div class="lentes"></div>
-            }
-        </div>
-
-        <div class="boca">
-            @switch(tieneExpresion()){
-            @case (1){
-            <div class="feliz"></div>
-            }
-            @case (2){
-            <div class="sorprendido"></div>
-            }
-            @case (3){
-            <div class="serio"></div>
-            }
-            }
-        </div>
     </div>
+
+
     <div class="controles">
-        <label>Color:
+
+        <label color>
             <input type="color" [value]="colorFondo()" (input)="cambiarColor($event)">
         </label>
 
-        <label>Tamano:
+        <label>
+            Nombre:
+            <input type="text" [value]="nombre()" (input)="cambiarNombre($event)" placeholder="Escribe un nombre">
+        </label>
+
+        <label Tamaño>
             <input type="range" min="100" max="300" [value]="tamano()" (input)="cambiarTamano($event)">
         </label>
 
         <button (click)="toggleLentes()">
-            {{tieneLentes()? 'quitar lentes' : 'poner lentes'}} (Boolean)
+            {{tieneLentes()? 'Quitar lentes' : 'Poner lentes'}} (Boolean)
         </button>
-    </div>
 
-    <div class="expresiones">
-        <p>
-            Expresion:
-        </p>
+        <div class="expresiones">
+            <p> Expresión </p>
+            <button (click)="setExpresion(1)">feliz</button>
+            <button (click)="setExpresion(2)">sorprendido</button>
+            <button (click)="setExpresion(3)">serio</button>
+        </div>
 
-        <button (click)="setExpresion(1)">
-            Feliz
-        </button>
-        <button (click)="setExpresion(2)">
-            Sorprendido
-        </button>
-        <button (click)="setExpresion(3)">
-            Serio
-        </button>
+        <label>
+            RPM:
+            <input type="range" min="0" max="1000" [value]="rpm()" (input)="cambiarRPM($event)">
+            {{ rpm() }} RPM
+        </label>
     </div>
 </div>
